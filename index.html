@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — Ashtadashi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0c180e;
+            --bg-card: rgba(26, 42, 28, 0.85);
+            --bg-card-hover: rgba(36, 58, 38, 0.9);
+            --text-primary: #e8e0d4;
+            --text-secondary: #a09882;
+            --text-heading: #f5e6c8;
+            --accent-gold: #d4a843;
+            --accent-green: #4a7c59;
+            --accent-green-light: #6db37e;
+            --border-subtle: rgba(212, 168, 67, 0.15);
+            --border-gold: rgba(212, 168, 67, 0.3);
+            --shadow-glow: 0 0 40px rgba(212, 168, 67, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* ── Animated background ── */
+        .bg-pattern {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse at 20% 0%, rgba(74, 124, 89, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 100%, rgba(212, 168, 67, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(12, 24, 14, 1) 0%, var(--bg-primary) 100%);
+            pointer-events: none;
+        }
+
+        .floating-leaf {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: var(--accent-green);
+            border-radius: 50% 0 50% 0;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 0;
+            animation: leafFloat 18s infinite ease-in-out;
+        }
+        .floating-leaf:nth-child(2) { left: 15%; animation-delay: -3s; animation-duration: 22s; }
+        .floating-leaf:nth-child(3) { left: 35%; animation-delay: -7s; animation-duration: 16s; width: 4px; height: 4px; }
+        .floating-leaf:nth-child(4) { left: 55%; animation-delay: -11s; animation-duration: 20s; }
+        .floating-leaf:nth-child(5) { left: 75%; animation-delay: -5s; animation-duration: 24s; width: 8px; height: 8px; }
+        .floating-leaf:nth-child(6) { left: 90%; animation-delay: -14s; animation-duration: 19s; }
+
+        @keyframes leafFloat {
+            0%   { transform: translateY(110vh) rotate(0deg);   opacity: 0; }
+            10%  { opacity: 0.25; }
+            90%  { opacity: 0.25; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* ── Header ── */
+        .header {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 60px 24px 40px;
+            background: linear-gradient(180deg, rgba(12, 24, 14, 0.95) 0%, transparent 100%);
+        }
+
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: rgba(212, 168, 67, 0.1);
+            border: 1px solid var(--border-gold);
+            border-radius: 100px;
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .header-badge::before {
+            content: '🛡️';
+            font-size: 0.9rem;
+        }
+
+        .header h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            color: var(--text-heading);
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .header h1 span {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-green-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header .subtitle {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        .effective-date {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 4px 14px;
+            background: rgba(74, 124, 89, 0.15);
+            border: 1px solid rgba(74, 124, 89, 0.25);
+            border-radius: 6px;
+            font-size: 0.82rem;
+            color: var(--accent-green-light);
+        }
+
+        /* ── Main content ── */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+
+        /* ── Table of Contents ── */
+        .toc {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 28px 32px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(12px);
+        }
+
+        .toc h2 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-gold);
+            margin-bottom: 16px;
+        }
+
+        .toc ol {
+            list-style: none;
+            counter-reset: toc-counter;
+        }
+
+        .toc li {
+            counter-increment: toc-counter;
+            margin-bottom: 8px;
+        }
+
+        .toc a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 6px 10px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+        }
+
+        .toc a::before {
+            content: counter(toc-counter, decimal-leading-zero);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent-gold);
+            background: rgba(212, 168, 67, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            min-width: 28px;
+            text-align: center;
+        }
+
+        .toc a:hover {
+            background: var(--bg-card-hover);
+            color: var(--text-heading);
+            transform: translateX(4px);
+        }
+
+        /* ── Section cards ── */
+        .section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            backdrop-filter: blur(12px);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            border-color: var(--border-gold);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .section-number {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--accent-gold);
+            background: rgba(212, 168, 67, 0.1);
+            border: 1px solid var(--border-gold);
+            padding: 3px 10px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .section h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            margin-bottom: 16px;
+            letter-spacing: -0.01em;
+        }
+
+        .section h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--accent-green-light);
+            margin: 20px 0 10px;
+        }
+
+        .section p {
+            margin-bottom: 14px;
+            color: var(--text-primary);
+            font-weight: 300;
+            font-size: 0.95rem;
+        }
+
+        .section ul, .section ol {
+            margin: 10px 0 16px 20px;
+            font-size: 0.95rem;
+        }
+
+        .section li {
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            font-weight: 300;
+        }
+
+        .section li strong {
+            color: var(--text-heading);
+            font-weight: 600;
+        }
+
+        /* ── Highlight boxes ── */
+        .highlight-box {
+            background: rgba(74, 124, 89, 0.1);
+            border-left: 3px solid var(--accent-green);
+            border-radius: 0 10px 10px 0;
+            padding: 16px 20px;
+            margin: 16px 0;
+            font-size: 0.9rem;
+        }
+
+        .highlight-box.gold {
+            background: rgba(212, 168, 67, 0.08);
+            border-left-color: var(--accent-gold);
+        }
+
+        .highlight-box strong {
+            color: var(--text-heading);
+        }
+
+        /* ── Footer ── */
+        .footer {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 40px 24px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .footer-brand {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            margin-bottom: 8px;
+        }
+
+        .footer p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        .footer a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .footer a:hover {
+            border-bottom-color: var(--accent-gold);
+        }
+
+        /* ── Back to top ── */
+        .back-to-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 24px;
+            padding: 10px 20px;
+            background: rgba(212, 168, 67, 0.1);
+            border: 1px solid var(--border-gold);
+            border-radius: 100px;
+            color: var(--accent-gold);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .back-to-top:hover {
+            background: rgba(212, 168, 67, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 600px) {
+            .header { padding: 40px 16px 28px; }
+            .container { padding: 0 16px 60px; }
+            .section { padding: 24px 20px; }
+            .toc { padding: 20px 24px; }
+        }
+
+        /* ── Fade-in animation ── */
+        .section, .toc {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        .toc { animation-delay: 0.1s; }
+        .section:nth-child(2) { animation-delay: 0.15s; }
+        .section:nth-child(3) { animation-delay: 0.2s; }
+        .section:nth-child(4) { animation-delay: 0.25s; }
+        .section:nth-child(5) { animation-delay: 0.3s; }
+        .section:nth-child(6) { animation-delay: 0.35s; }
+        .section:nth-child(7) { animation-delay: 0.4s; }
+        .section:nth-child(8) { animation-delay: 0.45s; }
+        .section:nth-child(9) { animation-delay: 0.5s; }
+        .section:nth-child(10) { animation-delay: 0.55s; }
+        .section:nth-child(11) { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    <div class="floating-leaf"></div>
+    <div class="floating-leaf"></div>
+    <div class="floating-leaf"></div>
+    <div class="floating-leaf"></div>
+    <div class="floating-leaf"></div>
+    <div class="floating-leaf"></div>
+
+    <header class="header" id="top">
+        <div class="header-badge">Privacy Policy</div>
+        <h1>Ashtadashi <span>Privacy Policy</span></h1>
+        <p class="subtitle">Your privacy matters to us. Here's how we handle your data.</p>
+        <div class="effective-date">Effective Date: July 15, 2026</div>
+    </header>
+
+    <main class="container">
+        <!-- Table of Contents -->
+        <nav class="toc">
+            <h2>Contents</h2>
+            <ol>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#information-we-collect">Information We Collect</a></li>
+                <li><a href="#how-we-use">How We Use Your Information</a></li>
+                <li><a href="#data-storage">Data Storage &amp; Security</a></li>
+                <li><a href="#third-party">Third-Party Services</a></li>
+                <li><a href="#children">Children's Privacy</a></li>
+                <li><a href="#data-retention">Data Retention</a></li>
+                <li><a href="#your-rights">Your Rights</a></li>
+                <li><a href="#changes">Changes to This Policy</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ol>
+        </nav>
+
+        <!-- 1. Introduction -->
+        <section class="section" id="introduction">
+            <div class="section-number">Section 01</div>
+            <h2>Introduction</h2>
+            <p>
+                Welcome to <strong>Ashtadashi</strong> (package name: <code style="background: rgba(212,168,67,0.1); padding: 2px 6px; border-radius: 4px; color: var(--accent-gold);">com.ashtadashi.krida</code>),
+                an 18-square board game inspired by traditional Indian strategy games.
+                Ashtadashi is developed and operated by <strong>Encrypt Nebula</strong>.
+            </p>
+            <p>
+                This Privacy Policy explains how we collect, use, and protect your personal information
+                when you use our mobile application available on the Google Play Store.
+                By using Ashtadashi, you agree to the practices described in this policy.
+            </p>
+            <div class="highlight-box">
+                <strong>In short:</strong> We collect minimal data necessary to provide you with a
+                seamless gaming experience — including account authentication, leaderboard rankings,
+                and multiplayer competition features.
+            </div>
+        </section>
+
+        <!-- 2. Information We Collect -->
+        <section class="section" id="information-we-collect">
+            <div class="section-number">Section 02</div>
+            <h2>Information We Collect</h2>
+
+            <h3>a) Information You Provide</h3>
+            <ul>
+                <li><strong>Account Information:</strong> When you sign in using Google Sign-In or email/password, we receive your display name, email address, and profile photo URL as provided by the authentication provider.</li>
+                <li><strong>Guest Accounts:</strong> If you play as a guest, we generate a random anonymous display name (in Sanskrit). No personal information is collected for guest users.</li>
+                <li><strong>Display Name:</strong> You may set or change your in-game display name, which is stored in your player profile.</li>
+            </ul>
+
+            <h3>b) Information Collected Automatically</h3>
+            <ul>
+                <li><strong>Game Statistics:</strong> We record your game performance data including wins, losses, rating (ELO), tier ranking, and competition history to power leaderboards and matchmaking.</li>
+                <li><strong>Streak Data:</strong> Daily login streaks and practice session counts are tracked to enable streak rewards and celebrations.</li>
+                <li><strong>Device Information:</strong> We may collect basic device identifiers for crash reporting and performance monitoring purposes.</li>
+            </ul>
+
+            <h3>c) Information We Do NOT Collect</h3>
+            <div class="highlight-box gold">
+                <strong>We do not collect:</strong> precise location data, contacts, phone numbers,
+                SMS/call logs, camera/microphone recordings, financial or payment information,
+                health data, or any files from your device storage.
+            </div>
+        </section>
+
+        <!-- 3. How We Use Your Information -->
+        <section class="section" id="how-we-use">
+            <div class="section-number">Section 03</div>
+            <h2>How We Use Your Information</h2>
+            <p>We use the collected information solely for the following purposes:</p>
+            <ul>
+                <li><strong>Authentication:</strong> To verify your identity and manage your game account.</li>
+                <li><strong>Game Experience:</strong> To display your profile, avatar, rating, and tier on the home screen, leaderboards, and competition lobbies.</li>
+                <li><strong>Matchmaking:</strong> To pair you with opponents of similar skill levels in live competitions.</li>
+                <li><strong>Leaderboards:</strong> To rank players globally and display competitive standings.</li>
+                <li><strong>Streak Tracking:</strong> To calculate and display daily login streaks and practice milestones.</li>
+                <li><strong>App Improvement:</strong> To monitor app stability, fix bugs, and improve overall performance.</li>
+            </ul>
+        </section>
+
+        <!-- 4. Data Storage & Security -->
+        <section class="section" id="data-storage">
+            <div class="section-number">Section 04</div>
+            <h2>Data Storage &amp; Security</h2>
+            <p>
+                Your data is stored securely using <strong>Google Firebase</strong> infrastructure,
+                including Firebase Authentication and Cloud Firestore. Firebase complies with
+                industry-standard security practices including:
+            </p>
+            <ul>
+                <li>Data encryption in transit (TLS/SSL) and at rest</li>
+                <li>SOC 1, SOC 2, and SOC 3 compliance</li>
+                <li>ISO 27001 certification</li>
+                <li>Firestore Security Rules to prevent unauthorized data access</li>
+            </ul>
+            <p>
+                While we implement reasonable security measures, no method of electronic
+                storage is 100% secure. We cannot guarantee absolute security of your data.
+            </p>
+        </section>
+
+        <!-- 5. Third-Party Services -->
+        <section class="section" id="third-party">
+            <div class="section-number">Section 05</div>
+            <h2>Third-Party Services</h2>
+            <p>Ashtadashi uses the following third-party services that may collect data:</p>
+            <ul>
+                <li>
+                    <strong>Google Firebase:</strong> For authentication (Google Sign-In, email/password),
+                    cloud database (Firestore), and cloud functions.
+                    <br><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener" style="color: var(--accent-gold);">Firebase Privacy Policy →</a>
+                </li>
+                <li>
+                    <strong>Google Play Services:</strong> Required for Google Sign-In functionality on Android.
+                    <br><a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color: var(--accent-gold);">Google Privacy Policy →</a>
+                </li>
+                <li>
+                    <strong>Google Fonts:</strong> We use the Outfit font family loaded from Google Fonts for typography.
+                    <br><a href="https://developers.google.com/fonts/faq/privacy" target="_blank" rel="noopener" style="color: var(--accent-gold);">Google Fonts Privacy →</a>
+                </li>
+            </ul>
+            <p>
+                We encourage you to review the privacy policies of these third-party services
+                to understand their data practices.
+            </p>
+        </section>
+
+        <!-- 6. Children's Privacy -->
+        <section class="section" id="children">
+            <div class="section-number">Section 06</div>
+            <h2>Children's Privacy</h2>
+            <p>
+                Ashtadashi is a strategy board game suitable for general audiences.
+                We do not knowingly collect personal information from children under the age of 13.
+            </p>
+            <p>
+                If you are a parent or guardian and believe your child has provided us with
+                personal information, please contact us at the email address below, and we
+                will take steps to delete such information from our systems.
+            </p>
+        </section>
+
+        <!-- 7. Data Retention -->
+        <section class="section" id="data-retention">
+            <div class="section-number">Section 07</div>
+            <h2>Data Retention</h2>
+            <p>
+                We retain your account data (profile, game statistics, rating) for as long as
+                your account remains active. If you wish to delete your account and associated
+                data, you may request deletion by contacting us.
+            </p>
+            <p>
+                Upon receiving a valid deletion request, we will remove your personal data
+                from our active databases within 30 days. Some anonymized, aggregated data
+                may be retained for analytical purposes.
+            </p>
+        </section>
+
+        <!-- 8. Your Rights -->
+        <section class="section" id="your-rights">
+            <div class="section-number">Section 08</div>
+            <h2>Your Rights</h2>
+            <p>Depending on your jurisdiction, you may have the following rights:</p>
+            <ul>
+                <li><strong>Access:</strong> Request a copy of the personal data we hold about you.</li>
+                <li><strong>Correction:</strong> Request correction of inaccurate personal data.</li>
+                <li><strong>Deletion:</strong> Request deletion of your personal data and game account.</li>
+                <li><strong>Portability:</strong> Request your data in a portable, machine-readable format.</li>
+                <li><strong>Objection:</strong> Object to specific processing of your personal data.</li>
+            </ul>
+            <p>
+                To exercise any of these rights, please contact us using the information
+                provided in the Contact section below.
+            </p>
+        </section>
+
+        <!-- 9. Changes to This Policy -->
+        <section class="section" id="changes">
+            <div class="section-number">Section 09</div>
+            <h2>Changes to This Policy</h2>
+            <p>
+                We may update this Privacy Policy from time to time to reflect changes in our
+                practices or for legal, operational, or regulatory reasons. When we make
+                material changes, we will update the "Effective Date" at the top of this page.
+            </p>
+            <p>
+                We encourage you to review this Privacy Policy periodically. Your continued
+                use of Ashtadashi after any changes constitutes acceptance of the updated policy.
+            </p>
+        </section>
+
+        <!-- 10. Contact Us -->
+        <section class="section" id="contact">
+            <div class="section-number">Section 10</div>
+            <h2>Contact Us</h2>
+            <p>
+                If you have any questions, concerns, or requests regarding this Privacy Policy
+                or our data practices, please reach out to us:
+            </p>
+            <div class="highlight-box gold">
+                <strong>Developer:</strong> Encrypt Nebula<br>
+                <strong>Email:</strong> <a href="mailto:encryptnebula@gmail.com" style="color: var(--accent-gold);">encryptnebula@gmail.com</a><br>
+                <strong>App:</strong> Ashtadashi (com.ashtadashi.krida)<br>
+                <strong>GitHub:</strong> <a href="https://github.com/encrypt-nebula" target="_blank" rel="noopener" style="color: var(--accent-gold);">github.com/encrypt-nebula</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-brand">अष्टादशी — Ashtadashi</div>
+        <p>An 18-square strategy board game inspired by traditional Indian games.</p>
+        <p style="margin-top: 8px;">
+            &copy; 2026 Encrypt Nebula. All rights reserved.
+        </p>
+        <a href="#top" class="back-to-top">↑ Back to Top</a>
+    </footer>
+</body>
+</html>
