@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -64,17 +65,59 @@
             z-index: 0;
             animation: leafFloat 18s infinite ease-in-out;
         }
-        .floating-leaf:nth-child(2) { left: 15%; animation-delay: -3s; animation-duration: 22s; }
-        .floating-leaf:nth-child(3) { left: 35%; animation-delay: -7s; animation-duration: 16s; width: 4px; height: 4px; }
-        .floating-leaf:nth-child(4) { left: 55%; animation-delay: -11s; animation-duration: 20s; }
-        .floating-leaf:nth-child(5) { left: 75%; animation-delay: -5s; animation-duration: 24s; width: 8px; height: 8px; }
-        .floating-leaf:nth-child(6) { left: 90%; animation-delay: -14s; animation-duration: 19s; }
+
+        .floating-leaf:nth-child(2) {
+            left: 15%;
+            animation-delay: -3s;
+            animation-duration: 22s;
+        }
+
+        .floating-leaf:nth-child(3) {
+            left: 35%;
+            animation-delay: -7s;
+            animation-duration: 16s;
+            width: 4px;
+            height: 4px;
+        }
+
+        .floating-leaf:nth-child(4) {
+            left: 55%;
+            animation-delay: -11s;
+            animation-duration: 20s;
+        }
+
+        .floating-leaf:nth-child(5) {
+            left: 75%;
+            animation-delay: -5s;
+            animation-duration: 24s;
+            width: 8px;
+            height: 8px;
+        }
+
+        .floating-leaf:nth-child(6) {
+            left: 90%;
+            animation-delay: -14s;
+            animation-duration: 19s;
+        }
 
         @keyframes leafFloat {
-            0%   { transform: translateY(110vh) rotate(0deg);   opacity: 0; }
-            10%  { opacity: 0.25; }
-            90%  { opacity: 0.25; }
-            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+            0% {
+                transform: translateY(110vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.25;
+            }
+
+            90% {
+                opacity: 0.25;
+            }
+
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
         }
 
         /* ── Header ── */
@@ -257,7 +300,8 @@
             font-size: 0.95rem;
         }
 
-        .section ul, .section ol {
+        .section ul,
+        .section ol {
             margin: 10px 0 16px 20px;
             font-size: 0.95rem;
         }
@@ -349,35 +393,84 @@
 
         /* ── Responsive ── */
         @media (max-width: 600px) {
-            .header { padding: 40px 16px 28px; }
-            .container { padding: 0 16px 60px; }
-            .section { padding: 24px 20px; }
-            .toc { padding: 20px 24px; }
+            .header {
+                padding: 40px 16px 28px;
+            }
+
+            .container {
+                padding: 0 16px 60px;
+            }
+
+            .section {
+                padding: 24px 20px;
+            }
+
+            .toc {
+                padding: 20px 24px;
+            }
         }
 
         /* ── Fade-in animation ── */
-        .section, .toc {
+        .section,
+        .toc {
             opacity: 0;
             transform: translateY(20px);
             animation: fadeInUp 0.6s ease forwards;
         }
-        .toc { animation-delay: 0.1s; }
-        .section:nth-child(2) { animation-delay: 0.15s; }
-        .section:nth-child(3) { animation-delay: 0.2s; }
-        .section:nth-child(4) { animation-delay: 0.25s; }
-        .section:nth-child(5) { animation-delay: 0.3s; }
-        .section:nth-child(6) { animation-delay: 0.35s; }
-        .section:nth-child(7) { animation-delay: 0.4s; }
-        .section:nth-child(8) { animation-delay: 0.45s; }
-        .section:nth-child(9) { animation-delay: 0.5s; }
-        .section:nth-child(10) { animation-delay: 0.55s; }
-        .section:nth-child(11) { animation-delay: 0.6s; }
+
+        .toc {
+            animation-delay: 0.1s;
+        }
+
+        .section:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .section:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .section:nth-child(4) {
+            animation-delay: 0.25s;
+        }
+
+        .section:nth-child(5) {
+            animation-delay: 0.3s;
+        }
+
+        .section:nth-child(6) {
+            animation-delay: 0.35s;
+        }
+
+        .section:nth-child(7) {
+            animation-delay: 0.4s;
+        }
+
+        .section:nth-child(8) {
+            animation-delay: 0.45s;
+        }
+
+        .section:nth-child(9) {
+            animation-delay: 0.5s;
+        }
+
+        .section:nth-child(10) {
+            animation-delay: 0.55s;
+        }
+
+        .section:nth-child(11) {
+            animation-delay: 0.6s;
+        }
 
         @keyframes fadeInUp {
-            to { opacity: 1; transform: translateY(0); }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
     </style>
 </head>
+
 <body>
     <div class="bg-pattern"></div>
     <div class="floating-leaf"></div>
@@ -417,7 +510,8 @@
             <div class="section-number">Section 01</div>
             <h2>Introduction</h2>
             <p>
-                Welcome to <strong>Ashtadashi</strong> (package name: <code style="background: rgba(212,168,67,0.1); padding: 2px 6px; border-radius: 4px; color: var(--accent-gold);">com.ashtadashi.krida</code>),
+                Welcome to <strong>Ashtadashi</strong> (package name: <code
+                    style="background: rgba(212,168,67,0.1); padding: 2px 6px; border-radius: 4px; color: var(--accent-gold);">com.ashtadashi.krida</code>),
                 an 18-square board game inspired by traditional Indian strategy games.
                 Ashtadashi is developed and operated by <strong>Encrypt Nebula</strong>.
             </p>
@@ -440,16 +534,23 @@
 
             <h3>a) Information You Provide</h3>
             <ul>
-                <li><strong>Account Information:</strong> When you sign in using Google Sign-In or email/password, we receive your display name, email address, and profile photo URL as provided by the authentication provider.</li>
-                <li><strong>Guest Accounts:</strong> If you play as a guest, we generate a random anonymous display name (in Sanskrit). No personal information is collected for guest users.</li>
-                <li><strong>Display Name:</strong> You may set or change your in-game display name, which is stored in your player profile.</li>
+                <li><strong>Account Information:</strong> When you sign in using Google Sign-In or email/password, we
+                    receive your display name, email address, and profile photo URL as provided by the authentication
+                    provider.</li>
+                <li><strong>Guest Accounts:</strong> If you play as a guest, we generate a random anonymous display name
+                    (in Sanskrit). No personal information is collected for guest users.</li>
+                <li><strong>Display Name:</strong> You may set or change your in-game display name, which is stored in
+                    your player profile.</li>
             </ul>
 
             <h3>b) Information Collected Automatically</h3>
             <ul>
-                <li><strong>Game Statistics:</strong> We record your game performance data including wins, losses, rating (ELO), tier ranking, and competition history to power leaderboards and matchmaking.</li>
-                <li><strong>Streak Data:</strong> Daily login streaks and practice session counts are tracked to enable streak rewards and celebrations.</li>
-                <li><strong>Device Information:</strong> We may collect basic device identifiers for crash reporting and performance monitoring purposes.</li>
+                <li><strong>Game Statistics:</strong> We record your game performance data including wins, losses,
+                    rating (ELO), tier ranking, and competition history to power leaderboards and matchmaking.</li>
+                <li><strong>Streak Data:</strong> Daily login streaks and practice session counts are tracked to enable
+                    streak rewards and celebrations.</li>
+                <li><strong>Device Information:</strong> We may collect basic device identifiers for crash reporting and
+                    performance monitoring purposes.</li>
             </ul>
 
             <h3>c) Information We Do NOT Collect</h3>
@@ -467,11 +568,15 @@
             <p>We use the collected information solely for the following purposes:</p>
             <ul>
                 <li><strong>Authentication:</strong> To verify your identity and manage your game account.</li>
-                <li><strong>Game Experience:</strong> To display your profile, avatar, rating, and tier on the home screen, leaderboards, and competition lobbies.</li>
-                <li><strong>Matchmaking:</strong> To pair you with opponents of similar skill levels in live competitions.</li>
+                <li><strong>Game Experience:</strong> To display your profile, avatar, rating, and tier on the home
+                    screen, leaderboards, and competition lobbies.</li>
+                <li><strong>Matchmaking:</strong> To pair you with opponents of similar skill levels in live
+                    competitions.</li>
                 <li><strong>Leaderboards:</strong> To rank players globally and display competitive standings.</li>
-                <li><strong>Streak Tracking:</strong> To calculate and display daily login streaks and practice milestones.</li>
-                <li><strong>App Improvement:</strong> To monitor app stability, fix bugs, and improve overall performance.</li>
+                <li><strong>Streak Tracking:</strong> To calculate and display daily login streaks and practice
+                    milestones.</li>
+                <li><strong>App Improvement:</strong> To monitor app stability, fix bugs, and improve overall
+                    performance.</li>
             </ul>
         </section>
 
@@ -505,15 +610,19 @@
                 <li>
                     <strong>Google Firebase:</strong> For authentication (Google Sign-In, email/password),
                     cloud database (Firestore), and cloud functions.
-                    <br><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener" style="color: var(--accent-gold);">Firebase Privacy Policy →</a>
+                    <br><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener"
+                        style="color: var(--accent-gold);">Firebase Privacy Policy →</a>
                 </li>
                 <li>
                     <strong>Google Play Services:</strong> Required for Google Sign-In functionality on Android.
-                    <br><a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color: var(--accent-gold);">Google Privacy Policy →</a>
+                    <br><a href="https://policies.google.com/privacy" target="_blank" rel="noopener"
+                        style="color: var(--accent-gold);">Google Privacy Policy →</a>
                 </li>
                 <li>
-                    <strong>Google Fonts:</strong> We use the Outfit font family loaded from Google Fonts for typography.
-                    <br><a href="https://developers.google.com/fonts/faq/privacy" target="_blank" rel="noopener" style="color: var(--accent-gold);">Google Fonts Privacy →</a>
+                    <strong>Google Fonts:</strong> We use the Outfit font family loaded from Google Fonts for
+                    typography.
+                    <br><a href="https://developers.google.com/fonts/faq/privacy" target="_blank" rel="noopener"
+                        style="color: var(--accent-gold);">Google Fonts Privacy →</a>
                 </li>
             </ul>
             <p>
@@ -595,10 +704,13 @@
                 or our data practices, please reach out to us:
             </p>
             <div class="highlight-box gold">
-                <strong>Developer:</strong> Encrypt Nebula<br>
-                <strong>Email:</strong> <a href="mailto:encryptnebula@gmail.com" style="color: var(--accent-gold);">encryptnebula@gmail.com</a><br>
+                <strong>Developer:</strong> Harsh Sharma<br>
+                <strong>Phone:</strong> 7828895007<br>
+                <strong>Email:</strong> <a href="mailto:dev.harsh.2312@gmail.com"
+                    style="color: var(--accent-gold);">dev.harsh.2312@gmail.com</a><br>
                 <strong>App:</strong> Ashtadashi (com.ashtadashi.krida)<br>
-                <strong>GitHub:</strong> <a href="https://github.com/encrypt-nebula" target="_blank" rel="noopener" style="color: var(--accent-gold);">github.com/encrypt-nebula</a>
+                <strong>GitHub:</strong> <a href="https://github.com/encrypt-nebula" target="_blank" rel="noopener"
+                    style="color: var(--accent-gold);">github.com/encrypt-nebula</a>
             </div>
         </section>
     </main>
@@ -612,4 +724,5 @@
         <a href="#top" class="back-to-top">↑ Back to Top</a>
     </footer>
 </body>
+
 </html>
